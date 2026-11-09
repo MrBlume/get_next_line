@@ -6,7 +6,13 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:47:01 by blume             #+#    #+#             */
-/*   Updated: 2026/11/06 10:47:24 by blume            ###   ########.fr       */
+/*   Updated: 2026/11/09 09:16:16 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "get_next_line.h"
+
+char *get_next_line(int fd)
+{
+	return (NULL);
+}
