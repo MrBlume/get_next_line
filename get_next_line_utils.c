@@ -6,7 +6,7 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:47:21 by blume             #+#    #+#             */
-/*   Updated: 2026/11/21 21:51:18 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/01 22:45:55 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	char	*newstr;
 	size_t	len1;
 	size_t	len2;
+	size_t	i;
 
 	if (!s1 || !s2)
 		return (NULL);
@@ -25,8 +26,18 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	newstr = malloc((len1 + len2 + 1) * sizeof(char));
 	if (!newstr)
 		return (NULL);
-	ft_memcpy(newstr, s1, len1);
-	ft_memcpy(newstr + len1, s2, len2 + 1);
+	i = 0;
+	while (i < len1)
+	{
+		newstr[i] = s1[i];
+		i++;
+	}
+	while (i - len1 < len2)
+	{
+		newstr[i] = s2[i - len1];
+		i++;
+	}
+	newstr[i] = '\0';
 	return (newstr);
 }
 
@@ -35,16 +46,13 @@ char	*ft_strchr(const char *s, int c)
 	int	i;
 
 	i = 0;
+	if (!s)
+    	return (0);
 	while (s[i] != '\0' && s[i] != (char)c)
 		i++;
 	if (s[i] == (char)c)
 		return ((char *)&s[i]);
 	return (NULL);
-}
-
-void	ft_bzero(void *s, size_t n)
-{
-	ft_memset(s, 0, n);
 }
 
 void	*ft_memset(void *s, int c, size_t n)
@@ -62,24 +70,6 @@ void	*ft_memset(void *s, int c, size_t n)
 	return (s);
 }
 
-void	*ft_memcpy(void *dest, const void *src, size_t n)
-{
-	unsigned char	*p_dest;
-	unsigned char	*p_src;
-	size_t			i;
-
-	p_dest = (unsigned char *)dest;
-	p_src = (unsigned char *)src;
-	i = 0;
-	while (n > 0)
-	{
-		p_dest[i] = p_src[i];
-		i++;
-		n--;
-	}
-	return (p_dest);
-}
-
 void	*ft_calloc(size_t nmemb, size_t size)
 {
 	void	*ptr;
@@ -89,13 +79,13 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	ptr = malloc(nmemb * size);
 	if (!ptr)
 		return (NULL);
-	ft_bzero(ptr, nmemb * size);
+	ft_memset(ptr, 0, nmemb * size);
 	return ((void *)ptr);
 }
 
 size_t	ft_strlen(const char *s)
 {
-	unsigned int	i;
+	size_t	i;
 
 	i = 0;
 	while (s[i] != '\0')
