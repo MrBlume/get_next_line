@@ -6,11 +6,21 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:47:21 by blume             #+#    #+#             */
-/*   Updated: 2026/12/01 22:46:16 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/10 18:28:16 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
+
+size_t	ft_strlen(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
@@ -41,52 +51,38 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (newstr);
 }
 
-char	*ft_strchr(const char *s, int c)
+char	*ft_join_free(char *s1, const char *s2)
 {
-	int	i;
+	char	*tmp;
 
-	i = 0;
-	while (s[i] != '\0' && s[i] != (char)c)
-		i++;
-	if (s[i] == (char)c)
-		return ((char *)&s[i]);
-	return (NULL);
+	tmp = ft_strjoin(s1, s2);
+	free(s1);
+	return (tmp);
 }
 
-void	*ft_memset(void *s, int c, size_t n)
+char	*ft_strchr(const char *s, int c)
 {
-	unsigned char	*p;
-	size_t			i;
-
-	p = (unsigned char *)s;
-	i = 0;
-	while (i < n)
-	{
-		p[i] = c;
-		i++;
-	}
-	return (s);
+	if (!s)
+		return (NULL);
+	while (*s && *s != (char)c)
+		s++;
+	if (*s == (char)c)
+		return ((char *)s);
+	return (NULL);
 }
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	void	*ptr;
+	unsigned char	*ptr;
+	size_t			i;
 
-	if (nmemb > 0 && (SIZE_MAX / nmemb < size))
+	if (nmemb > 0 && size > SIZE_MAX / nmemb)
 		return (NULL);
 	ptr = malloc(nmemb * size);
 	if (!ptr)
 		return (NULL);
-	ft_memset(ptr, 0, nmemb * size);
-	return ((void *)ptr);
-}
-
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
-
 	i = 0;
-	while (s[i] != '\0')
-		i++;
-	return (i);
+	while (i < nmemb * size)
+		ptr[i++] = 0;
+	return (ptr);
 }
