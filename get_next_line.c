@@ -6,7 +6,7 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:47:01 by blume             #+#    #+#             */
-/*   Updated: 2026/12/10 18:23:40 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/14 20:33:13 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,13 +116,21 @@ char	*get_next_line(int fd)
 // #include <fcntl.h>
 // #include <stdio.h>
 
-// int main(void)
+// int	main(void)
 // {
-//     int fd = open("test.txt", O_RDONLY);
-//     char *line;
+// 	int		fd;
+// 	char	*line;
 
-//     while ((line = get_next_line(fd)))
-//     {
-//         printf("%s", line);
-//     }
+// 	fd = open("test.txt", O_RDONLY);
+// 	if (fd < 0)
+// 		return (1);
+// 	line = get_next_line(fd);
+// 	while (line)
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 		line = get_next_line(fd);
+// 	}
+// 	close(fd);
+// 	return (0);
 // }
