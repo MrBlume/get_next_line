@@ -6,7 +6,7 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:47:34 by blume             #+#    #+#             */
-/*   Updated: 2026/12/10 18:28:46 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/15 19:17:05 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,12 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdint.h>
 
 char	*get_next_line(int fd);
 
-char	*ft_strjoin(char const *s1, char const *s2);
-char	*ft_join_free(char *s1, const char *s2);
-char	*ft_strchr(const char *s, int c);
-void	*ft_calloc(size_t nmemb, size_t size);
 size_t	ft_strlen(const char *s);
+size_t	ft_chunk(const char *buf);
+void	ft_copy(char *dst, const char *src, size_t n);
+char	*ft_append(char *line, const char *buf);
 
 #endif

@@ -6,112 +6,71 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:47:01 by blume             #+#    #+#             */
-/*   Updated: 2026/12/14 20:33:22 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/15 19:22:41 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-static char	*ft_fail(char *a, char *b)
+static ssize_t	ft_fill(int fd, char *buf)
 {
-	free(a);
-	free(b);
-	return (NULL);
+	ssize_t	n;
+
+	if (buf[0])
+		return (1);
+	n = read(fd, buf, BUFFER_SIZE);
+	if (n < 0)
+		buf[0] = '\0';
+	else
+		buf[n] = '\0';
+	return (n);
 }
 
-static char	*ft_next(char *buffer)
+static int	ft_shift(char *buf)
 {
 	size_t	i;
 	size_t	j;
-	char	*rest;
+	int		nl;
 
 	i = 0;
-	while (buffer[i] && buffer[i] != '\n')
+	while (buf[i] && buf[i] != '\n')
 		i++;
-	if (!buffer[i])
-		return (ft_fail(buffer, NULL));
-	rest = ft_calloc(ft_strlen(buffer) - i, sizeof(char));
-	if (!rest)
-		return (ft_fail(buffer, NULL));
-	i++;
+	nl = (buf[i] == '\n');
+	i += nl;
 	j = 0;
-	while (buffer[i])
-		rest[j++] = buffer[i++];
-	free(buffer);
-	return (rest);
-}
-
-static char	*ft_line(char *buffer)
-{
-	char	*line;
-	size_t	i;
-
-	if (!buffer[0])
-		return (NULL);
-	i = 0;
-	while (buffer[i] && buffer[i] != '\n')
-		i++;
-	line = ft_calloc(i + 2, sizeof(char));
-	if (!line)
-		return (NULL);
-	i = 0;
-	while (buffer[i] && buffer[i] != '\n')
-	{
-		line[i] = buffer[i];
-		i++;
-	}
-	if (buffer[i] == '\n')
-		line[i] = '\n';
-	return (line);
-}
-
-static char	*read_file(int fd, char *res)
-{
-	char	*buf;
-	ssize_t	n;
-
-	buf = ft_calloc((size_t)BUFFER_SIZE + 1, sizeof(char));
-	if (!buf)
-		return (ft_fail(res, NULL));
-	n = 1;
-	while (n > 0 && !ft_strchr(res, '\n'))
-	{
-		n = read(fd, buf, BUFFER_SIZE);
-		if (n < 0)
-			return (ft_fail(res, buf));
-		buf[n] = '\0';
-		res = ft_join_free(res, buf);
-		if (!res)
-			return (ft_fail(NULL, buf));
-	}
-	free(buf);
-	return (res);
+	while (buf[i])
+		buf[j++] = buf[i++];
+	buf[j] = '\0';
+	return (nl);
 }
 
 char	*get_next_line(int fd)
 {
-	static char	*buffer[BUFFER_MAX];
+	static char	buf[FD_MAX][BUFFER_SIZE + 1];
 	char		*line;
+	ssize_t		n;
 
-	if (fd < 0 || fd >= BUFFER_MAX || BUFFER_SIZE <= 0)
+	if (fd < 0 || BUFFER_SIZE < 0 || fd >= FD_MAX)
 		return (NULL);
-	if (!buffer[fd])
-		buffer[fd] = ft_calloc(1, sizeof(char));
-	if (!buffer[fd])
-		return (NULL);
-	buffer[fd] = read_file(fd, buffer[fd]);
-	if (!buffer[fd])
-		return (NULL);
-	line = ft_line(buffer[fd]);
-	if (!line)
+	line = NULL;
+	n = ft_fill(fd, buf[fd]);
+	while (n > 0)
 	{
-		free(buffer[fd]);
-		buffer[fd] = NULL;
+		line = ft_append(line, buf[fd]);
+		if (!line)
+			return (NULL);
+		if (ft_shift(buf[fd]))
+			return (line);
+		n = ft_fill(fd, buf[fd]);
+	}
+	if (n < 0)
+	{
+		free(line);
 		return (NULL);
 	}
-	buffer[fd] = ft_next(buffer[fd]);
 	return (line);
 }
+
 
 // #include <fcntl.h>
 // #include <stdio.h>

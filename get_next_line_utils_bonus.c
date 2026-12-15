@@ -6,7 +6,7 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:47:21 by blume             #+#    #+#             */
-/*   Updated: 2026/12/10 18:28:16 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/15 19:20:54 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,67 +22,49 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+size_t	ft_chunk(const char *buf)
 {
-	char	*newstr;
-	size_t	len1;
-	size_t	len2;
+	size_t	n;
+
+	n = 0;
+	while (buf[n] && buf[n] != '\n')
+		n++;
+	if (buf[n] == '\n')
+		n++;
+	return (n);
+}
+
+void	ft_copy(char *dst, const char *src, size_t n)
+{
 	size_t	i;
 
-	if (!s1 || !s2)
-		return (NULL);
-	len1 = ft_strlen(s1);
-	len2 = ft_strlen(s2);
-	newstr = malloc((len1 + len2 + 1) * sizeof(char));
-	if (!newstr)
-		return (NULL);
 	i = 0;
-	while (i < len1)
+	while (i < n)
 	{
-		newstr[i] = s1[i];
+		dst[i] = src[i];
 		i++;
 	}
-	while (i - len1 < len2)
+}
+
+char	*ft_append(char *line, const char *buf)
+{
+	size_t	len;
+	size_t	n;
+	char	*res;
+
+	len = 0;
+	if (line)
+		len = ft_strlen(line);
+	n = ft_chunk(buf);
+	res = malloc(len + n + 1);
+	if (!res)
 	{
-		newstr[i] = s2[i - len1];
-		i++;
+		free(line);
+		return (NULL);
 	}
-	newstr[i] = '\0';
-	return (newstr);
-}
-
-char	*ft_join_free(char *s1, const char *s2)
-{
-	char	*tmp;
-
-	tmp = ft_strjoin(s1, s2);
-	free(s1);
-	return (tmp);
-}
-
-char	*ft_strchr(const char *s, int c)
-{
-	if (!s)
-		return (NULL);
-	while (*s && *s != (char)c)
-		s++;
-	if (*s == (char)c)
-		return ((char *)s);
-	return (NULL);
-}
-
-void	*ft_calloc(size_t nmemb, size_t size)
-{
-	unsigned char	*ptr;
-	size_t			i;
-
-	if (nmemb > 0 && size > SIZE_MAX / nmemb)
-		return (NULL);
-	ptr = malloc(nmemb * size);
-	if (!ptr)
-		return (NULL);
-	i = 0;
-	while (i < nmemb * size)
-		ptr[i++] = 0;
-	return (ptr);
+	ft_copy(res, line, len);
+	ft_copy(res + len, buf, n);
+	res[len + n] = '\0';
+	free(line);
+	return (res);
 }
