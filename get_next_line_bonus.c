@@ -71,7 +71,6 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-
 // #include <fcntl.h>
 // #include <stdio.h>
 
